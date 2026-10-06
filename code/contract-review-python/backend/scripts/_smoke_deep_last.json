@@ -1,0 +1,384 @@
+{
+  "ok": true,
+  "base": "http://127.0.0.1:3000",
+  "contractId": 25,
+  "steps": [
+    {
+      "step": "login",
+      "status": 200
+    },
+    {
+      "step": "upload",
+      "status": 200
+    },
+    {
+      "step": "pre_analyze",
+      "status": 200
+    },
+    {
+      "step": "analyze",
+      "status": 202,
+      "body": {
+        "jobId": "79be80d8-c057-4b7a-af98-8de23e11685c",
+        "contractId": 25,
+        "message": "\u5206\u6790\u4efb\u52a1\u5df2\u542f\u52a8\uff0c\u8bf7\u901a\u8fc7\u5b9e\u65f6\u8fdb\u5ea6\u8ffd\u8e2a\u67e5\u770b\u72b6\u6001\u3002",
+        "steps": [
+          {
+            "key": "extract_text",
+            "label": "\u63d0\u53d6\u5408\u540c\u6b63\u6587",
+            "weight": 5
+          },
+          {
+            "key": "knowledge_search",
+            "label": "\u68c0\u7d22\u6cd5\u6761\u4e0e\u6848\u4f8b\u4f9d\u636e",
+            "weight": 18
+          },
+          {
+            "key": "company_search",
+            "label": "\u6838\u9a8c\u5408\u540c\u4e3b\u4f53\u4fe1\u606f",
+            "weight": 12
+          },
+          {
+            "key": "rule_check",
+            "label": "\u786c\u6027\u5408\u89c4\u68c0\u67e5",
+            "weight": 5
+          },
+          {
+            "key": "llm_review",
+            "label": "AI \u751f\u6210\u5ba1\u67e5\u7ed3\u8bba",
+            "weight": 50
+          },
+          {
+            "key": "seal_analysis",
+            "label": "\u5370\u7ae0\u4e0e\u7b7e\u7ae0\u6838\u9a8c",
+            "weight": 7
+          },
+          {
+            "key": "finalize",
+            "label": "\u4fdd\u5b58\u5ba1\u67e5\u7ed3\u679c",
+            "weight": 3
+          }
+        ],
+        "estimatedTotalSeconds": 103
+      }
+    },
+    {
+      "step": "analyze_wait",
+      "done": true,
+      "jobId": "79be80d8-c057-4b7a-af98-8de23e11685c",
+      "last": {
+        "contractId": 25,
+        "jobId": "79be80d8-c057-4b7a-af98-8de23e11685c",
+        "status": "completed",
+        "percent": 100,
+        "currentStep": "finalize",
+        "steps": [
+          {
+            "key": "extract_text",
+            "label": "\u63d0\u53d6\u5408\u540c\u6b63\u6587",
+            "weight": 5,
+            "estSeconds": 3,
+            "status": "completed",
+            "message": "\u6b63\u6587\u63d0\u53d6\u5b8c\u6210"
+          },
+          {
+            "key": "knowledge_search",
+            "label": "\u68c0\u7d22\u6cd5\u6761\u4e0e\u6848\u4f8b\u4f9d\u636e",
+            "weight": 18,
+            "estSeconds": 15,
+            "status": "completed",
+            "message": "\u68c0\u7d22\u9636\u6bb5\u51c6\u5907\u5b8c\u6210"
+          },
+          {
+            "key": "company_search",
+            "label": "\u6838\u9a8c\u5408\u540c\u4e3b\u4f53\u4fe1\u606f",
+            "weight": 12,
+            "estSeconds": 12,
+            "status": "completed",
+            "message": "\u4e3b\u4f53\u6838\u9a8c\u5b8c\u6210"
+          },
+          {
+            "key": "rule_check",
+            "label": "\u786c\u6027\u5408\u89c4\u68c0\u67e5",
+            "weight": 5,
+            "estSeconds": 3,
+            "status": "completed",
+            "message": "\u786c\u89c4\u5219\u547d\u4e2d 0 \u9879"
+          },
+          {
+            "key": "llm_review",
+            "label": "AI \u751f\u6210\u5ba1\u67e5\u7ed3\u8bba",
+            "weight": 50,
+            "estSeconds": 60,
+            "status": "completed",
+            "message": "AI \u5ba1\u67e5\u5b8c\u6210"
+          },
+          {
+            "key": "seal_analysis",
+            "label": "\u5370\u7ae0\u4e0e\u7b7e\u7ae0\u6838\u9a8c",
+            "weight": 7,
+            "estSeconds": 8,
+            "status": "completed",
+            "message": "\u5370\u7ae0\u6838\u9a8c\u5b8c\u6210"
+          },
+          {
+            "key": "finalize",
+            "label": "\u4fdd\u5b58\u5ba1\u67e5\u7ed3\u679c",
+            "weight": 3,
+            "estSeconds": 2,
+            "status": "completed",
+            "message": "\u5ba1\u67e5\u7ed3\u679c\u5df2\u4fdd\u5b58"
+          }
+        ],
+        "error": null,
+        "attempts": 1,
+        "result": {
+          "overall_risk_level": "\u4e2d",
+          "summary": "\u5408\u540c\u4e3b\u4f53\u4e0e\u4ed8\u6b3e\u6761\u6b3e\u57fa\u672c\u5b8c\u6574\uff0c\u4f46\u9a8c\u6536\u6807\u51c6\u4e0e\u903e\u671f\u8d23\u4efb\u8868\u8ff0\u504f\u7b3c\u7edf\u3002",
+          "dispute_points": [
+            {
+              "title": "\u4ed8\u6b3e\u8282\u70b9\u7ea6\u5b9a\u4e0d\u660e\u786e",
+              "severity": "\u9ad8",
+              "original_clause": "\u7532\u65b9\u5e94\u5728\u6536\u5230\u8d27\u7269\u540e\u652f\u4ed8\u8d27\u6b3e\u3002",
+              "dispute_rationale": "\u672a\u660e\u786e\u9a8c\u6536\u901a\u8fc7\u6761\u4ef6\u4e0e\u4ed8\u6b3e\u671f\u9650\uff0c\u6613\u4ea7\u751f\u5c65\u7ea6\u4e89\u8bae\u3002",
+              "plain_language": "\u5efa\u8bae\u660e\u786e\u9a8c\u6536\u6807\u51c6\u548c\u4ed8\u6b3e\u5929\u6570\u3002",
+              "legal_reference": "\u6c11\u6cd5\u5178\u5408\u540c\u7f16\u5173\u4e8e\u5168\u9762\u5c65\u884c\u4e0e\u4ed8\u6b3e\u4e49\u52a1\u7684\u89c4\u5b9a\uff08\u8bf7\u4eba\u5de5\u6838\u5bf9\u6700\u65b0\u6cd5\u6761\uff09",
+              "suggested_revision": "\u7532\u65b9\u5e94\u5728\u9a8c\u6536\u5408\u683c\u540e 15 \u4e2a\u5de5\u4f5c\u65e5\u5185\u652f\u4ed8\u8d27\u6b3e\u3002",
+              "citation": {
+                "source_id": "standard_clause:4",
+                "chunk_id": "standard_clause:4:0",
+                "version": "\u73b0\u884c",
+                "hit_score": 0.3333333333333333,
+                "law": "\u4e89\u8bae\u89e3\u51b3\u6807\u51c6\u6761\u6b3e",
+                "unverified": true
+              }
+            },
+            {
+              "title": "\u8fdd\u7ea6\u8d23\u4efb\u4e0d\u5bf9\u7b49",
+              "severity": "\u4e2d",
+              "original_clause": "\u4e59\u65b9\u903e\u671f\u4ea4\u8d27\u7684\uff0c\u6309\u65e5\u627f\u62c5\u8fdd\u7ea6\u91d1\u3002",
+              "dispute_rationale": "\u4ec5\u7ea6\u5b9a\u5356\u65b9\u903e\u671f\uff0c\u672a\u5bf9\u4e70\u65b9\u903e\u671f\u4ed8\u6b3e\u8bbe\u7f6e\u5bf9\u5e94\u8d23\u4efb\u3002",
+              "plain_language": "\u5efa\u8bae\u8865\u5145\u4e70\u65b9\u903e\u671f\u4ed8\u6b3e\u8fdd\u7ea6\u8d23\u4efb\u3002",
+              "legal_reference": "\u6c11\u6cd5\u5178\u8fdd\u7ea6\u8d23\u4efb\u76f8\u5173\u6761\u6b3e\uff08\u8bf7\u4eba\u5de5\u6838\u5bf9\u6700\u65b0\u6cd5\u6761\uff09",
+              "suggested_revision": "\u4efb\u4e00\u65b9\u903e\u671f\u5c65\u884c\uff0c\u6309\u5e94\u4ed8\u672a\u4ed8\u6b3e\u6216\u903e\u671f\u4ea4\u8d27\u91d1\u989d\u7684\u4e07\u5206\u4e4b\u4e94/\u65e5\u8ba1\u4ed8\u8fdd\u7ea6\u91d1\u3002",
+              "citation": {
+                "source_id": "standard_clause:4",
+                "chunk_id": "standard_clause:4:0",
+                "version": "\u73b0\u884c",
+                "hit_score": 0.3333333333333333,
+                "law": "\u4e89\u8bae\u89e3\u51b3\u6807\u51c6\u6761\u6b3e",
+                "unverified": true
+              }
+            }
+          ],
+          "hard_violations": [],
+          "missing_clauses": [
+            "\u4e0d\u53ef\u6297\u529b",
+            "\u4fdd\u5bc6\u6761\u6b3e"
+          ],
+          "negotiation_notes": [
+            "\u53ef\u4f18\u5148\u8c08\u4ed8\u6b3e\u8282\u70b9\u4e0e\u9a8c\u6536\u6807\u51c6"
+          ],
+          "relevant_knowledge": [
+            {
+              "source_type": "standard_clause",
+              "source_id": "standard_clause:4",
+              "chunk_id": "standard_clause:4:0",
+              "chunk_index": 0,
+              "law": "\u4e89\u8bae\u89e3\u51b3\u6807\u51c6\u6761\u6b3e",
+              "clause": "4",
+              "content": "\u672c\u5408\u540c\u5c65\u884c\u8fc7\u7a0b\u4e2d\u53d1\u751f\u4e89\u8bae\u7684,\u53cc\u65b9\u5e94\u9996\u5148\u901a\u8fc7\u53cb\u597d\u534f\u5546\u89e3\u51b3;\n\u534f\u5546\u4e0d\u6210\u7684,\u4efb\u4f55\u4e00\u65b9\u5747\u53ef\u5411\u5408\u540c\u7b7e\u8ba2\u5730\u6709\u7ba1\u8f96\u6743\u7684\u4eba\u6c11\u6cd5\u9662\u63d0\u8d77\u8bc9\u8bbc\u3002\n\u5408\u540c\u7b7e\u8ba2\u5730\u4e3a\u7532\u65b9\u4f4f\u6240\u5730\u3002",
+              "score": 0.3333333333333333,
+              "hit_score": 0.3333333333333333,
+              "source_name": "\u884c\u4e1a\u6807\u51c6\u6761\u6b3e\u516c\u5171\u5e93",
+              "source_url": "",
+              "law_status": "\u73b0\u884c",
+              "version": "\u73b0\u884c",
+              "metadata": {
+                "store": "local",
+                "version": "\u73b0\u884c"
+              },
+              "confidence_boost": false,
+              "channel": "A"
+            },
+            {
+              "source_type": "standard_clause",
+              "source_id": "standard_clause:1",
+              "chunk_id": "standard_clause:1:0",
+              "chunk_index": 0,
+              "law": "\u4fdd\u5bc6\u4e49\u52a1\u6807\u51c6\u6761\u6b3e",
+              "clause": "1",
+              "content": "\u4e59\u65b9\u5bf9\u5728\u5408\u4f5c\u8fc7\u7a0b\u4e2d\u77e5\u6089\u7684\u7532\u65b9\u5546\u4e1a\u79d8\u5bc6\u3001\u6280\u672f\u8d44\u6599\u3001\u5ba2\u6237\u4fe1\u606f\u7b49\u627f\u62c5\u4fdd\u5bc6\u4e49\u52a1,\u4fdd\u5bc6\u671f\u9650\u81ea\u5408\u540c\u7ec8\u6b62\u4e4b\u65e5\u8d77\u5ef6\u7eed\u4e09\u5e74\u3002\n\u672a\u7ecf\u7532\u65b9\u4e66\u9762\u540c\u610f,\u4e59\u65b9\u4e0d\u5f97\u5411\u4efb\u4f55\u7b2c\u4e09\u65b9\u62ab\u9732\u3001\u4f7f\u7528\u6216\u5141\u8bb8\u4ed6\u4eba\u4f7f\u7528\u4e0a\u8ff0\u4fe1\u606f\u3002\n\u8fdd\u53cd\u4fdd\u5bc6\u4e49\u52a1\u7684,\u5e94\u652f\u4ed8\u8fdd\u7ea6\u91d1\u4eba\u6c11\u5e01\u4e94\u5341\u4e07\u5143,\u5e76\u8d54\u507f\u7532\u65b9\u56e0\u6b64\u906d\u53d7\u7684\u5168\u90e8\u635f\u5931\u3002",
+              "score": 0.3333333333333333,
+              "hit_score": 0.3333333333333333,
+              "source_name": "\u884c\u4e1a\u6807\u51c6\u6761\u6b3e\u516c\u5171\u5e93",
+              "source_url": "",
+              "law_status": "\u73b0\u884c",
+              "version": "\u73b0\u884c",
+              "metadata": {
+                "store": "local",
+                "version": "\u73b0\u884c"
+              },
+              "confidence_boost": false,
+              "channel": "A"
+            },
+            {
+              "source_type": "standard_clause",
+              "source_id": "standard_clause:3",
+              "chunk_id": "standard_clause:3:0",
+              "chunk_index": 0,
+              "law": "\u77e5\u8bc6\u4ea7\u6743\u5f52\u5c5e\u6807\u51c6\u6761\u6b3e",
+              "clause": "3",
+              "content": "\u53cc\u65b9\u5728\u5408\u4f5c\u671f\u95f4\u5171\u540c\u5f00\u53d1\u7684\u77e5\u8bc6\u4ea7\u6743\u5f52\u53cc\u65b9\u5171\u540c\u6240\u6709,\u672a\u7ecf\u5bf9\u65b9\u4e66\u9762\u540c\u610f\u4efb\u4f55\u4e00\u65b9\u4e0d\u5f97\u5355\u72ec\u5904\u5206\u3002\n\u4e00\u65b9\u72ec\u7acb\u5f00\u53d1\u7684\u77e5\u8bc6\u4ea7\u6743\u5f52\u8be5\u65b9\u6240\u6709\u3002\n\u4e59\u65b9\u57fa\u4e8e\u7532\u65b9\u63d0\u4f9b\u8d44\u6599\u5f62\u6210\u7684\u884d\u751f\u77e5\u8bc6\u4ea7\u6743\u5f52\u7532\u65b9\u6240\u6709,\u4e59\u65b9\u4eab\u6709\u7f72\u540d\u6743\u3002",
+              "score": 0.3333333333333333,
+              "hit_score": 0.3333333333333333,
+              "source_name": "\u884c\u4e1a\u6807\u51c6\u6761\u6b3e\u516c\u5171\u5e93",
+              "source_url": "",
+              "law_status": "\u73b0\u884c",
+              "version": "\u73b0\u884c",
+              "metadata": {
+                "store": "local",
+                "version": "\u73b0\u884c"
+              },
+              "confidence_boost": false,
+              "channel": "A"
+            },
+            {
+              "source_type": "law",
+              "source_id": "law:e10593b1ec73c8c3fe4bda9d",
+              "chunk_id": "law:e10593b1ec73c8c3fe4bda9d:0",
+              "chunk_index": 0,
+              "law": "\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u6148\u5584\u6cd5",
+              "clause": "\u7b2c\u516b\u5341\u4e00\u6761",
+              "content": "\u5c42\u7ea7\uff1a\u7b2c\u4e5d\u7ae0 \u4fc3\u8fdb\u63aa\u65bd \u7b2c\u516b\u5341\u4e00\u6761 \u53d7\u76ca\u4eba\u63a5\u53d7\u6148\u5584\u6350\u8d60\uff0c\u4f9d\u6cd5\u4eab\u53d7\u7a0e\u6536\u4f18\u60e0\u3002",
+              "score": 0.0,
+              "hit_score": 0.0,
+              "source_name": "\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u6148\u5584\u6cd5",
+              "source_url": "",
+              "law_status": "\u73b0\u884c",
+              "version": "\u73b0\u884c",
+              "metadata": {
+                "store": "local",
+                "version": "\u73b0\u884c"
+              },
+              "confidence_boost": false,
+              "channel": "A"
+            },
+            {
+              "source_type": "law",
+              "source_id": "law:9454ae22330efc76dfa81d59",
+              "chunk_id": "law:9454ae22330efc76dfa81d59:0",
+              "chunk_index": 0,
+              "law": "\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u6c11\u6cd5\u5178",
+              "clause": "\u7b2c\u4e00\u5343\u96f6\u56db\u5341\u6761",
+              "content": "\u5c42\u7ea7\uff1a\u7b2c\u4e00\u7ae0 \u4e00\u822c\u89c4\u5b9a \u7b2c\u4e00\u5343\u96f6\u56db\u5341\u6761 \u672c\u7f16\u8c03\u6574\u56e0\u5a5a\u59fb\u5bb6\u5ead\u4ea7\u751f\u7684\u6c11\u4e8b\u5173\u7cfb\u3002",
+              "score": 0.0,
+              "hit_score": 0.0,
+              "source_name": "\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u6c11\u6cd5\u5178 - \u5a5a\u59fb\u5bb6\u5ead\u7f16",
+              "source_url": "",
+              "law_status": "\u73b0\u884c",
+              "version": "\u73b0\u884c",
+              "metadata": {
+                "store": "local",
+                "version": "\u73b0\u884c"
+              },
+              "confidence_boost": false,
+              "channel": "A"
+            }
+          ],
+          "citations": [
+            {
+              "source_id": "standard_clause:4",
+              "chunk_id": "standard_clause:4:0",
+              "version": "\u73b0\u884c",
+              "hit_score": 0.3333333333333333,
+              "law": "\u4e89\u8bae\u89e3\u51b3\u6807\u51c6\u6761\u6b3e",
+              "channel": "A"
+            },
+            {
+              "source_id": "standard_clause:1",
+              "chunk_id": "standard_clause:1:0",
+              "version": "\u73b0\u884c",
+              "hit_score": 0.3333333333333333,
+              "law": "\u4fdd\u5bc6\u4e49\u52a1\u6807\u51c6\u6761\u6b3e",
+              "channel": "A"
+            },
+            {
+              "source_id": "standard_clause:3",
+              "chunk_id": "standard_clause:3:0",
+              "version": "\u73b0\u884c",
+              "hit_score": 0.3333333333333333,
+              "law": "\u77e5\u8bc6\u4ea7\u6743\u5f52\u5c5e\u6807\u51c6\u6761\u6b3e",
+              "channel": "A"
+            },
+            {
+              "source_id": "law:e10593b1ec73c8c3fe4bda9d",
+              "chunk_id": "law:e10593b1ec73c8c3fe4bda9d:0",
+              "version": "\u73b0\u884c",
+              "hit_score": 0.0,
+              "law": "\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u6148\u5584\u6cd5",
+              "channel": "A"
+            },
+            {
+              "source_id": "law:9454ae22330efc76dfa81d59",
+              "chunk_id": "law:9454ae22330efc76dfa81d59:0",
+              "version": "\u73b0\u884c",
+              "hit_score": 0.0,
+              "law": "\u4e2d\u534e\u4eba\u6c11\u5171\u548c\u56fd\u6c11\u6cd5\u5178",
+              "channel": "A"
+            }
+          ],
+          "company_profile": {
+            "provider": "mock",
+            "status": "skipped",
+            "note": "\u672a\u914d\u7f6e\u4f01\u67e5\u67e5/\u5929\u773c\u67e5\u65f6\u8df3\u8fc7"
+          },
+          "perspective": "\u7532\u65b9",
+          "seal_analysis": {
+            "status": "skipped",
+            "note": "\u672a\u914d\u7f6e\u89c6\u89c9\u6a21\u578b\u65f6\u8df3\u8fc7"
+          }
+        }
+      }
+    },
+    {
+      "step": "resolve_risks",
+      "syncStatus": 200,
+      "status": 200,
+      "resolved": 2,
+      "total": 2
+    },
+    {
+      "step": "risk_assess",
+      "status": 200,
+      "body": {
+        "assessmentId": 16,
+        "score": 0,
+        "conclusion": "pass",
+        "item": {
+          "id": 16,
+          "contract_id": 25,
+          "score": 0,
+          "conclusion": "pass",
+          "level": "low",
+          "summary": "\u547d\u4e2d 0 \u6761\u89c4\u5219/\u98ce\u9669\uff0c\u603b\u5206 0",
+          "items": []
+        }
+      }
+    },
+    {
+      "step": "submit_approval",
+      "status": 202,
+      "body": {
+        "instanceId": 9,
+        "status": "running"
+      }
+    },
+    {
+      "step": "embedding_note",
+      "status": 200,
+      "allowLlmMock": true,
+      "hint": "\u914d\u7f6e EMBEDDING_API_KEY \u540e\u8fd0\u884c scripts/check_embedding_milvus.py"
+    }
+  ]
+}

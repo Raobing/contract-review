@@ -1,0 +1,33 @@
+from app.api.routes import (
+    approvals,
+    audit,
+    auth,
+    business,
+    contracts,
+    knowledge,
+    misc,
+    organization,
+    qa,
+    risk_control,
+    risks,
+    standards,
+    system,
+    templates,
+)
+
+__all__ = [
+    "approvals",
+    "audit",
+    "auth",
+    "business",
+    "contracts",
+    "knowledge",
+    "misc",
+    "organization",
+    "qa",
+    "risk_control",
+    "risks",
+    "standards",
+    "system",
+    "templates",
+]

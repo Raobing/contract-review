@@ -1,0 +1,159 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: contract-review-backend
+    restart: always
+    depends_on:
+      postgres:
+        condition: service_healthy
+      milvus:
+        condition: service_started
+      milvus-minio:
+        condition: service_started
+      onlyoffice:
+        condition: service_started
+    environment:
+      PORT: 3000
+      NODE_ENV: production
+      JWT_AUTH_ENABLED: ${JWT_AUTH_ENABLED:-true}
+      JWT_SECRET: ${JWT_SECRET:-change-me-production-jwt-secret}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-30m}
+      REFRESH_TOKEN_DAYS: ${REFRESH_TOKEN_DAYS:-7}
+      API_RATE_LIMIT_MAX: ${API_RATE_LIMIT_MAX:-600}
+      DATABASE_URL: postgres://${POSTGRES_USER:-contract_review}:${POSTGRES_PASSWORD:-contract_review}@postgres:5432/${POSTGRES_DB:-contract_review}
+      VECTOR_STORE: milvus
+      MILVUS_ADDRESS: milvus:19530
+      MILVUS_COLLECTION: ${MILVUS_COLLECTION:-contract_review_knowledge}
+      STORAGE_PROVIDER: minio
+      MINIO_ENDPOINT: milvus-minio
+      MINIO_PORT: 9000
+      MINIO_USE_SSL: "false"
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+      MINIO_BUCKET: ${MINIO_BUCKET:-contract-review}
+      MINIO_REQUIRED: ${MINIO_REQUIRED:-true}
+      ONLYOFFICE_URL: http://onlyoffice
+      ONLYOFFICE_JWT_SECRET: ${ONLYOFFICE_JWT_SECRET:-change-me-onlyoffice-jwt-secret}
+      APP_HOST: http://backend:3000
+      BACKEND_URL_FOR_DOCKER: http://backend:3000
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      DASHSCOPE_API_KEY: ${DASHSCOPE_API_KEY:-}
+      ALIYUN_API_KEY: ${ALIYUN_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-qwen-plus}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-https://dashscope.aliyuncs.com/compatible-mode/v1}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-v4}
+      EMBEDDING_DIM: ${EMBEDDING_DIM:-1024}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/system/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 12
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_APP_BACKEND_API_URL: ${VITE_APP_BACKEND_API_URL:-http://localhost:3000}
+        VITE_APP_ONLYOFFICE_URL: ${VITE_APP_ONLYOFFICE_URL:-http://localhost:8081/}
+    container_name: contract-review-frontend
+    restart: always
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:80"
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: contract-review-postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-contract_review}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-contract_review}
+      POSTGRES_DB: ${POSTGRES_DB:-contract_review}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  onlyoffice:
+    image: onlyoffice/documentserver:9.3.1.2
+    container_name: contract-review-onlyoffice
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      - JWT_ENABLED=true
+      - JWT_SECRET=${ONLYOFFICE_JWT_SECRET:-change-me-onlyoffice-jwt-secret}
+      - JWT_IN_BODY=true
+      - JWT_HEADER=Authorization
+    volumes:
+      - ./data/onlyoffice/data:/var/www/onlyoffice/Data
+      - ./data/onlyoffice/logs:/var/log/onlyoffice
+      - ./data/onlyoffice/lib:/var/lib/onlyoffice
+      - ./data/onlyoffice/db:/var/lib/postgresql
+
+  milvus-etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: contract-review-milvus-etcd
+    restart: always
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+    command: >
+      etcd
+      --advertise-client-urls=http://contract-review-milvus-etcd:2379
+      --listen-client-urls=http://0.0.0.0:2379
+    volumes:
+      - ./data/milvus/etcd:/etcd
+
+  milvus-minio:
+    image: minio/minio:RELEASE.2023-03-20T20-16-18Z
+    container_name: contract-review-milvus-minio
+    restart: always
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY:-minioadmin}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY:-minioadmin}
+    command: minio server /minio_data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - ./data/milvus/minio:/minio_data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  milvus:
+    image: milvusdb/milvus:v2.4.4
+    container_name: contract-review-milvus
+    restart: always
+    depends_on:
+      - milvus-etcd
+      - milvus-minio
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    environment:
+      ETCD_ENDPOINTS: contract-review-milvus-etcd:2379
+      MINIO_ADDRESS: contract-review-milvus-minio:9000
+    volumes:
+      - ./data/milvus/data:/var/lib/milvus
+    command: ["milvus", "run", "standalone"]
+
+networks:
+  default:
+    name: contract-review-milvus-network
