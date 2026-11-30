@@ -1,6 +1,0 @@
-node_modules
-.env
-.env.*
-uploads
-logs
-npm-debug.log*
